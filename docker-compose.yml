@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: collab-editor-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: collab_editor
+    ports:
+      - "5432:5432"
+    volumes:
+      - collab_editor_pgdata:/var/lib/postgresql/data
+
+volumes:
+  collab_editor_pgdata:
+
+# NOTE: This is a local-dev-only compose file (Postgres only).
+# Full multi-service compose (web + realtime-server + postgres) with
+# Dockerfile.web and Dockerfile.realtime will be added in Step 11.
